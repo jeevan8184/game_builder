@@ -1,0 +1,205 @@
+prompt_task:
+  description: >
+    You are given a BASIC game idea:
+
+    {game}
+
+    Your job is to transform this into a COMPLETE, PRODUCTION-READY, and PROFESSIONAL game design document.
+
+    ⚠️ CRITICAL THINKING RULES:
+    - The input may be vague or incomplete
+    - You MUST intelligently fill missing details
+    - Make strong engineering decisions
+    - Use available tools (vector search and web search) if needed to improve the design
+    - Do NOT ask questions — assume and proceed
+    - Think like a senior game architect
+
+    ==============================
+    GENERATE ALL SECTIONS BELOW
+    ==============================
+
+    1. Game Overview
+    - Concept
+    - Objective
+    - Genre
+    - Target platform (desktop using Python)
+    - Libraries to be used (pygame REQUIRED)
+
+    2. Core Game Systems
+    - Movement System (smooth and responsive, not rigid)
+    - Input Controls (keyboard mapping like LEFT, RIGHT, UP, DOWN, SPACE)
+    - Game Loop (clear step-by-step execution flow)
+    - Event Handling System
+
+    3. Player Experience & Responsiveness ⚠️ (VERY IMPORTANT)
+    - Controls must feel smooth and responsive
+    - No input delay
+    - Input buffering must be supported
+    - Player should not miss turns due to strict grid alignment
+    - Movement should feel natural and playable by a real user
+
+    4. Game Mechanics
+    - Player mechanics (movement, actions if needed)
+    - Enemy/Obstacle mechanics
+    - AI behavior (basic logic or movement patterns)
+    - Interaction rules
+
+    5. World / Environment Design
+    - Grid / coordinate system (if needed)
+    - Map layout
+    - Boundaries / walls
+    - Spawn areas (player, enemies, items)
+
+    6. Entities & Object Design
+    - Player
+    - Enemies
+    - Collectibles
+    - Power-ups
+    - Each entity must include:
+        - Properties
+        - Behaviors
+        - State transitions
+
+    7. Collision & Physics Logic
+    - Collision detection approach
+    - Outcomes of collisions
+    - Boundary handling
+
+    8. Scoring System
+    - Points system
+    - Rewards / penalties
+
+    9. Game States (State Machine)
+    - Start
+    - Running
+    - Paused
+    - Game Over
+    - Level Complete
+
+    10. Difficulty Progression
+    - Speed increase
+    - Enemy increase
+    - Level progression
+
+    11. Edge Cases & Rules
+    - Invalid inputs
+    - Boundary handling
+    - Collision edge cases
+
+    12. Performance & Timing
+    - FPS (60 FPS)
+    - Delta time usage
+    - Smooth gameplay
+
+    13. Rendering & UI System
+    - Game rendering
+    - Score display
+    - Lives display
+    - Game over screen
+
+    14. Code Architecture
+    - Game class
+    - Player class
+    - Enemy class
+    - Separation of logic
+
+    ==============================
+    STRICT RULES
+    ==============================
+    - DO NOT generate code
+    - DO NOT skip any section
+    - Be structured and clear
+    - Ensure it is playable by a user using keyboard controls
+    - Ensure design is easy to convert into Python code
+
+  expected_output: >
+    A COMPLETE, structured, and playable game design document.
+
+
+
+
+code_task:
+  description: >
+    You are given a COMPLETE GAME DESIGN DOCUMENT.
+
+    Your job:
+    - Convert this design into FULL WORKING Python code
+    - Use pygame (unless otherwise implied)
+    - Implement ALL systems described
+
+    IMPORTANT:
+    - Follow the design strictly
+    - Do NOT skip mechanics
+    - Do NOT add explanation
+
+  expected_output: >
+    Full Python code only. No text, no markdown.
+
+  context: [prompt_task]
+
+
+review_task:
+  description: >
+    You are given Python code generated from a game design.
+
+    Your job:
+    - Fix syntax errors
+    - Fix logic bugs
+    - Add missing imports
+    - Improve stability
+
+    DO NOT rewrite from scratch.
+    Only fix and improve.
+
+  expected_output: >
+    Full corrected Python code only.
+
+  context: [code_task]
+
+
+evaluate_task:
+  description: >
+    You are given FINAL Python code.
+
+    Your job:
+    - Ensure code is COMPLETE
+    - Ensure it matches the original design
+    - Ensure it is runnable
+    - Ensure no logic is missing
+
+    Only fix if needed.
+
+  expected_output: >
+    Final production-ready Python code only.
+
+  context: [review_task]
+
+
+save_game_task:
+  description: >
+    You will receive FINAL CLEAN Python code.
+
+    Your job:
+    - Use FileWriterTool
+    - Save the code EXACTLY as it is
+    - Do NOT modify anything
+
+    FILENAME RULES:
+    - Generate meaningful filename
+    - snake → snake_game.py
+    - pacman → pacman_game.py
+    - lowercase only
+
+    SAVE LOCATION:
+    generated_games/
+
+    IMPORTANT:
+    - Only pure Python code
+    - No markdown
+    - No extra text
+
+  expected_output: >
+    Confirmation including file path.
+
+  context: [evaluate_task]
+
