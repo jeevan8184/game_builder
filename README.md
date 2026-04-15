@@ -1,56 +1,142 @@
+# 🕹️ AI GameBuilder Crew  
+### 🚀 Autonomous Multi-Agent Pipeline for Intelligent Game Development
 
-2. Set up a Virtual Environment
-Bash
-python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\\Scripts\\activate
-3. Install Dependencies
-Bash
-pip install crewai crewai-tools pygame litellm
-4. Environment Variables
-Create a .env file in the root directory:
+An advanced **Agentic AI system** that builds complete games using a **multi-agent architecture**.
 
-Code snippet
-GEMINI_API_KEY=your_api_key
-SERPER_API_KEY=your_api_key
-WEAVIATE_URL=your_weaviate_url
+This project leverages **CrewAI + Gemini 2.5 Flash Lite** to simulate a **fully autonomous game development studio** — capable of planning, coding, validating, and executing games independently.
+
+> ⚡ It doesn’t just generate code — it builds, runs, and fixes games automatically.
+
+---
+
+## 🚀 The Workflow
+
+The system operates through a **hierarchy of intelligent agents**, each responsible for a stage in the game development lifecycle:
+
+### 🧠 Agent Pipeline
+
+- 📐 **Requirement Architect**  
+  Converts raw user ideas into structured game mechanics  
+
+- 👨‍💻 **Senior Engineer**  
+  Builds modular and scalable game logic using `pygame`  
+
+- ⚙️ **Autonomous Validator**  
+  - Scans code using AST  
+  - Detects missing dependencies  
+  - Installs required packages  
+  - Executes the game  
+
+- 🧪 **Chief QA Agent**  
+  - Validates runtime output  
+  - Detects failures  
+  - Reassigns tasks if needed  
+
+---
+
+## 🎮 Generated Games
+
+The system can generate:
+
+- 🐍 Snake  
+- 👻 Pacman  
+- 🚗 Car Racing  
+- 🏃 Sidewalk Surfer  
+
+> 📸 Check attached screenshots in this repo for generated outputs
+
+---
+
+## 🛠️ Tech Stack
+
+| Category        | Tools Used |
+|----------------|-----------|
+| 🤖 Orchestration | CrewAI |
+| 🧠 LLM Models   | Gemini 2.5 Flash Lite / Nemotron 120B (via OpenRouter) |
+| 💾 Database     | Weaviate (Vector DB for RAG memory) |
+| 🎮 Game Engine  | Pygame |
+| ⚙️ Tools        | Custom AutonomousFileRunner (Subprocess + AST) |
+
+---
+
+## 🧠 Custom Feature: Smart Runtime Execution
+
+This project includes a **Self-Configuring Execution Engine** — one of its most powerful features 🚀
+
+When a game file is generated:
+
+- 📦 Scans `.py` file using **Abstract Syntax Trees (AST)**  
+- 🔎 Detects missing imports (e.g., `pygame`, `numpy`, `Pillow`)  
+- ⚡ Installs required packages automatically  
+- ▶️ Executes the game  
+- 📋 Captures logs for debugging  
+
+👉 This enables **fully autonomous execution without manual setup**
+
+---
+
+## 🔧 Installation & Setup
+
+### 1️⃣ Environment Configuration
+
+Create a `.env` file in the root directory:
+GEMINI_API_KEY=your_key
+WEAVIATE_URL=your_weaviate_endpoint
 WEAVIATE_API_KEY=your_weaviate_key
-# Optional: If using OpenRouter
-OPENROUTER_API_KEY=your_openrouter_key
-5. Run the Project
-Bash
+SERPER_API_KEY=your_serper_key
+
+
+---
+
+### 2️⃣ Install Dependencies
+
+```bash
+pip install crewai crewai-tools pygame litellm python-dotenv
+3️⃣ Run the Project
 python main.py
 📂 Project Structure
-Plaintext
 ├── config/
-│   ├── agents.yaml      # Agent roles and backstories
-│   └── tasks.yaml       # Task definitions and expected outputs
+│   ├── agents.yaml      # Agent roles & personalities
+│   └── tasks.yaml       # Pipeline workflow
 ├── tools/
-│   └── autonomous_runner.py  # Custom logic for auto-install & execution
-├── crew_file.py         # Main CrewAI assembly
-└── main.py              # Entry point and CLI
-🎮 Example Prompts
-"Create a side-scrolling platformer where gravity flips when the player clicks the mouse."
+│   └── runner.py        # AutonomousFileRunner (AST + subprocess)
+├── crew_file.py         # CrewAI setup & tool binding
+└── main.py              # Entry point
+💡 Key Highlights
+🔥 Fully autonomous multi-agent system
+🧠 Structured reasoning + execution loop
+⚙️ Auto dependency resolution using AST
+🎮 End-to-end game generation
+🚀 Production-style agent orchestration
+🚀 Future Improvements
+🌐 Web-based UI for game generation
+🎤 Voice-based interaction
+🧠 RL-based agent optimization
+🎮 More advanced game engines (Unity / Unreal pipelines)
+🤝 Contributing
 
-"A top-down survival game where every item you collect makes you physically larger."
+Contributions are welcome!
+Feel free to fork, improve, and raise PRs 🚀
 
 📜 License
-Distributed under the MIT License.
-"""
 
-Save to a markdown file
-with open("README.md", "w", encoding="utf-8") as f:
-f.write(readme_content)
+MIT License © Jatavath Jeevan
 
-print("README.md generated successfully.")
+⭐ Support
 
-Your README file is ready. I've designed it to showcase the professional nature of your autonomous multi-agent system, highlighting the "Smart" execution logic and the self-healing workflow you've built.
+If you like this project, consider giving it a ⭐ on GitHub!
 
-[file-tag: code-generated-file-0-1776278524911669998]
 
-### Key sections included in your README:
-* **System Architecture:** Breaks down the specific roles of your Agents (Prompt, Engineer, QA, and Runner).
-* **Autonomous Dependency Management:** Highlights your `AutonomousFileRunner` tool which uses AST to handle imports.
-* **Getting Started:** Clear instructions for setting up the `.venv` and environment variables.
-* **Tech Stack:** Mentions the specific use of CrewAI, Gemini/Nemotron, and Pygame.
+---
 
-You can download the file above and paste it directly into your GitHub repository. Is there anything else you'd like to add, such as a "Demo" section or specific screenshots?
+# 🔥 Now you can:
+👉 Copy → paste into `README.md` → done  
+👉 It will render perfectly on GitHub  
+
+---
+
+If you want next:
+👉 I can add **badges (stars, Python version, license)**  
+👉 or make it **top trending README with GIF demo 🔥**  
+
+Just tell 👍
